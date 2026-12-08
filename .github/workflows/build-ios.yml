@@ -7,11 +7,21 @@ on:
       - 'ios/**'
       - '.github/workflows/build-ios.yml'
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macOS runner image'
+        required: false
+        default: 'macos-15'
+        type: choice
+        options:
+          - macos-15
+          - macos-14
+          - macos-latest
 
 jobs:
   build-ios:
     name: Compile PocketCam.ipa (unsigned)
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-15' }}
 
     steps:
       - name: Checkout repository
